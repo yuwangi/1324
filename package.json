@@ -1,0 +1,12 @@
+{
+  "name": "longmao-app",
+  "version": "1.0.0",
+  "description": "卓越培训中心手机版前端",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

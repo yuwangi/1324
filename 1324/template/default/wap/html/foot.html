@@ -1,0 +1,65 @@
+    <footer class="site-footer">
+        <nav class="footer-nav">
+            <a href="/">首页</a>
+            <a href="#">课程中心</a>
+            <a href="#">师资力量</a>
+            <a href="#">联系我们</a>
+        </nav>
+        <p class="copyright">&copy; 2024 卓越培训中心 版权所有</p>
+    </footer>
+
+    <!-- JS for Slider and Interactivity (single source of truth — DRY) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Slider logic
+            const wrapper = document.querySelector('.slider-wrapper');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            let currentIndex = 0;
+
+            function goToSlide(index) {
+                if (index < 0) index = slides.length - 1;
+                if (index >= slides.length) index = 0;
+                currentIndex = index;
+                wrapper.style.transform = `translateX(${-currentIndex * 100}%)`;
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+            }
+
+            // Auto advance
+            setInterval(() => goToSlide(currentIndex + 1), 3000);
+
+            // Manual click on dots
+            dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+
+            // Toast Notification Logic
+            function showToast(message) {
+                let toast = document.querySelector('.toast-notification');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.className = 'toast-notification';
+                    toast.innerHTML = `<span class="toast-icon">🚧</span><span>${message}</span>`;
+                    document.body.appendChild(toast);
+                } else {
+                    toast.querySelector('span:last-child').textContent = message;
+                }
+                void toast.offsetWidth;
+                toast.classList.add('show');
+                if (toast.timeoutId) clearTimeout(toast.timeoutId);
+                toast.timeoutId = setTimeout(() => toast.classList.remove('show'), 2000);
+            }
+
+            // Global click listener for placeholder links
+            document.body.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (link) {
+                    const href = link.getAttribute('href');
+                    if (href === '#' || href === '' || href === 'javascript:void(0);') {
+                        e.preventDefault();
+                        showToast('功能开发中，敬请期待');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
