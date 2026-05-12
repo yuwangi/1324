@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: longmao_vite
+    ports:
+      - "8080:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+    # Required for Vite HMR (Hot Module Replacement) to work correctly inside Docker
+    environment:
+      - CHOKIDAR_USEPOLLING=true
